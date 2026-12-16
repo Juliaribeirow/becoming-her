@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027.1</title>
+<meta name="description" content="Painel pessoal e mural de inspiração para 2027.1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=Caveat:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!--APP-->
+<a class="skip" href="#view">pular para o conteúdo</a>
+
+<header class="topbar">
+  <button class="icon-btn" data-act="toggleNav" aria-label="abrir menu"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="topbar__brand" href="#inicio">2027.1</a>
+  <button class="icon-btn icon-btn--wine" data-act="quickAdd" aria-label="adicionar"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+</header>
+
+<aside class="side" aria-label="navegação">
+  <div class="side__inner">
+    <a class="brand" href="#inicio"><span class="brand__year">2027.1</span></a>
+    <p class="side__date" id="today-label"></p>
+
+    <label class="search search--side"><span class="sr">pesquisar tarefas e projetos</span>
+      <svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+      <input id="nav-search" type="search" placeholder="pesquisar…" data-input="navSearch" autocomplete="off">
+    </label>
+
+    <nav class="side__nav">
+      <ul class="side__main">
+        <li><a href="#inicio" data-route="inicio"><span class="side__k">início</span>Hoje</a></li>
+        <li><a href="#estudos" data-route="estudos"><span class="side__k">foco</span>Estudos</a></li>
+        <li><a href="#moodboard" data-route="moodboard"><span class="side__k">colagem</span>Inspiração</a></li>
+        <li><a href="#vida" data-route="vida"><span class="side__k">planos</span>Minha vida em 2027</a></li>
+        <li><a href="#agenda" data-route="agenda"><span class="side__k">tempo</span>Agenda</a></li>
+      </ul>
+      <p class="side__label">áreas da vida <button class="link-quiet" data-act="manageCats">editar</button></p>
+      <ul class="side__cats" id="nav-cats"></ul>
+    </nav>
+
+    <div class="side__foot">
+      <button class="btn btn--wine btn--block" data-act="quickAdd">+ adicionar</button>
+      <div class="side__links"><a href="#arquivo" data-route="arquivo">arquivo</a><button class="link-quiet" data-act="openGoogle">google</button><button class="link-quiet" data-act="openBackup">backup</button></div>
+      <p id="save-status" class="save" aria-live="polite">salvo neste navegador</p>
+    </div>
+  </div>
+</aside>
+<div class="side-scrim" data-act="toggleNav" aria-hidden="true"></div>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<nav class="tabbar" aria-label="navegação rápida">
+  <a href="#inicio" data-route="inicio"><span class="tabbar__glyph" aria-hidden="true">☾</span>Hoje</a>
+  <a href="#estudos" data-route="estudos"><span class="tabbar__glyph" aria-hidden="true">✎</span>Estudos</a>
+  <button class="tabbar__add" data-act="quickAdd" aria-label="adicionar"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <a href="#agenda" data-route="agenda"><span class="tabbar__glyph" aria-hidden="true">◷</span>Agenda</a>
+  <a href="#moodboard" data-route="moodboard"><span class="tabbar__glyph" aria-hidden="true">✦</span>Inspiração</a>
+</nav>
+
+<div id="modal" class="modal" hidden></div>
+<div id="confirm" class="confirm" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<input type="file" id="file-picker" class="sr" accept="image/*" tabindex="-1" aria-hidden="true">
+<!--/APP-->
+
+<script src="js/util.js"></script>
+<script src="js/sketches.js"></script>
+<script src="js/content.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/core.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/views-app.js"></script>
+<script src="js/views-cat.js"></script>
+<script src="js/views-mood.js"></script>
+<script src="js/google.js"></script>
+<script src="js/views-study.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
