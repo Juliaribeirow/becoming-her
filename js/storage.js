@@ -25,7 +25,7 @@
     var items = [], tasks = [];
     d.items.forEach(function (it) { seedItem(it, items, tasks, now); });
     return {
-      version: 4,
+      version: 5,
       texts: {},          // só guarda o que foi alterado; o resto vem do padrão
       slots: {},          // { slotId: { src, caption } } apenas quando alterado
       lists: lists,
@@ -98,8 +98,19 @@
         });
       });
     }
+    if (v < 5) {
+      // fotos padrão antigas do mural viram as novas (estilo filme); as dela ficam
+      var OLD = ['1524995997946-a1c2e315a42f', '1456513080510-7bf3a84b82f8', '1497366216548-37526070297c', '1506126613408-eca07ce68773', '1532012197267-da84d127e765', '1519681393784-d120267933ba'];
+      var fresh = d.wall.slice(), k = 0;
+      (st.wall || []).forEach(function (w) {
+        if (w.src && OLD.some(function (o) { return w.src.indexOf(o) > -1; }) && fresh[k]) {
+          w.src = fresh[k].src; w.caption = fresh[k].caption; k++;
+        }
+      });
+      for (; k < fresh.length; k++) st.wall.push({ id: uid(), src: fresh[k].src, caption: fresh[k].caption, tilt: [-2.2, 1.6, -0.8, 2.4, -1.4, 1][k % 6] });
+    }
     if (!st.study) st.study = defaultStudy();
-    st.version = 4;
+    st.version = 5;
     return st;
   }
 

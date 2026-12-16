@@ -961,6 +961,7 @@ body.modal-open { overflow: hidden; }
 .doodle--star path { stroke-width: 2.2; fill: var(--dz); fill-opacity: .25; }
 .marker-word { position: absolute; left: 6%; top: 8%; z-index: 5; pointer-events: none; font: 400 clamp(2rem, 3.6vw, 3.2rem)/.9 "Caveat Brush", var(--f-hand); transform: rotate(-8deg); text-shadow: 0 1px 0 rgba(255, 255, 255, .5), 0 0 12px rgba(255, 255, 255, .35); white-space: nowrap; }
 .marker-word--pink { color: var(--marker-pink); } .marker-word--yellow { color: var(--marker-yellow); } .marker-word--blue { color: var(--marker-blue); }
+.photo--c1 .marker-word { white-space: normal; max-width: 78%; top: 6%; left: 7%; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: .95; }
 .photo--lg .marker-word { top: 7%; right: 7%; left: auto; transform: rotate(-6deg); }
 .cover__spiral { position: absolute; left: 36%; top: 30%; width: 56px; height: 56px; z-index: 6; pointer-events: none; }
 .cover__spiral .doodle, .cover__burst .doodle, .chapter__doodle .doodle { position: static; width: 100%; height: 100%; }

@@ -971,6 +971,7 @@ body.modal-open { overflow: hidden; }
 .doodle--star path { stroke-width: 2.2; fill: var(--dz); fill-opacity: .25; }
 .marker-word { position: absolute; left: 6%; top: 8%; z-index: 5; pointer-events: none; font: 400 clamp(2rem, 3.6vw, 3.2rem)/.9 "Caveat Brush", var(--f-hand); transform: rotate(-8deg); text-shadow: 0 1px 0 rgba(255, 255, 255, .5), 0 0 12px rgba(255, 255, 255, .35); white-space: nowrap; }
 .marker-word--pink { color: var(--marker-pink); } .marker-word--yellow { color: var(--marker-yellow); } .marker-word--blue { color: var(--marker-blue); }
+.photo--c1 .marker-word { white-space: normal; max-width: 78%; top: 6%; left: 7%; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: .95; }
 .photo--lg .marker-word { top: 7%; right: 7%; left: auto; transform: rotate(-6deg); }
 .cover__spiral { position: absolute; left: 36%; top: 30%; width: 56px; height: 56px; z-index: 6; pointer-events: none; }
 .cover__spiral .doodle, .cover__burst .doodle, .chapter__doodle .doodle { position: static; width: 100%; height: 100%; }
@@ -1423,7 +1424,7 @@ body.modal-open { overflow: hidden; }
       'cover.sub': 'um semestre de crescimento, disciplina e transformação.',
       'cover.note': 'ainda estou me tornando, e isso também é bonito',
       'cover.stamp': '2027.1',
-      'cover.marker': 'carpe diem',
+      'cover.marker': 'errare humanum est',
       'cover.sticker': 'o melhor ainda vem',
       'cover.w1': 'ambição',
       'cover.w2': 'liberdade',
@@ -1467,13 +1468,13 @@ body.modal-open { overflow: hidden; }
     // Fotos das molduras fixas: src padrão, legenda e o esboço exibido
     // caso a foto não carregue.
     slots: {
-      'cover-1': { src: U('photo-1507842217343-583bb7270b66', 1100), caption: 'biblioteca, fim de tarde', sketch: 'columns' },
-      'cover-2': { src: U('photo-1499951360447-b19be8fe80f5'), caption: 'minha mesa de estudos', sketch: 'laptop' },
-      'cover-3': { src: U('photo-1611974789855-9c2a0a7236a3'), caption: 'mercado aberto', sketch: 'chart' },
-      'cover-4': { src: U('photo-1502602898657-3e91760cbb34'), caption: 'lugares novos', sketch: 'plane' },
-      'cover-5': { src: U('photo-1495474472287-4d71bcdd2085', 700), caption: 'manhãs sem pressa', sketch: 'cup' },
+      'cover-1': { src: U('photo-1511632765486-a01980e01a18', 1100), caption: 'abraço de fim de tarde', sketch: 'friends' },
+      'cover-2': { src: U('photo-1506880018603-83d5b814b5a6'), caption: 'ler com a luz da tarde', sketch: 'book' },
+      'cover-3': { src: U('photo-1507525428034-b723cf961d3e'), caption: 'o mar no fim do dia', sketch: 'mountain' },
+      'cover-4': { src: U('photo-1527631746610-bca00a040d60'), caption: 'ruas que eu ainda vou conhecer', sketch: 'plane' },
+      'cover-5': { src: U('photo-1544716278-ca5e3f4abd8c', 700), caption: 'café, livro e calma', sketch: 'cup' },
 
-      'uni-1': { src: U('photo-1481627834876-b7833e8f5570', 1100), caption: 'estantes e perguntas', sketch: 'book' },
+      'uni-1': { src: U('photo-1543269865-cbf427effbad', 1100), caption: 'estudar junto também conta', sketch: 'book' },
       'uni-2': { src: U('photo-1434030216411-0b793f4b4173'), caption: 'anotações à mão', sketch: 'journal' },
       'uni-3': { src: U('photo-1541339907198-e08756dedf3f'), caption: 'o campus é meu', sketch: 'columns' },
 
@@ -1485,7 +1486,7 @@ body.modal-open { overflow: hidden; }
       'fin-2': { src: U('photo-1526304640581-d334cdbbf45e'), caption: 'juros compostos', sketch: 'sprout' },
       'fin-3': { src: U('photo-1579621970563-ebec7560ff3e'), caption: 'patrimônio, devagar', sketch: 'coins' },
 
-      'sau-1': { src: U('photo-1517836357463-d25dfeac3438', 1100), caption: 'treino é compromisso', sketch: 'dumbbell' },
+      'sau-1': { src: U('photo-1474552226712-ac0f0961a954', 1100), caption: 'corpo em movimento', sketch: 'dumbbell' },
       'sau-2': { src: U('photo-1490645935967-10de6ba17061'), caption: 'comida de verdade', sketch: 'bowl' },
       'sau-3': { src: U('photo-1544367567-0f2fcb009e0b'), caption: 'corpo descansado', sketch: 'moon' },
 
@@ -1493,11 +1494,11 @@ body.modal-open { overflow: hidden; }
       'casa-2': { src: U('photo-1556909114-f6e7ad7d3136'), caption: 'cozinha que funciona', sketch: 'cup' },
       'casa-3': { src: U('photo-1493663284031-b7e3aefcae8e'), caption: 'menos coisas, mais espaço', sketch: 'home' },
 
-      'vid-1': { src: U('photo-1512820790803-83ca734da794', 1100), caption: 'livros e cafés', sketch: 'book' },
-      'vid-2': { src: U('photo-1488646953014-85cb44e25828'), caption: 'mapas e próximos destinos', sketch: 'plane' },
+      'vid-1': { src: U('photo-1528605248644-14dd04022da1', 1100), caption: 'mesa cheia, coração cheio', sketch: 'friends' },
+      'vid-2': { src: U('photo-1523906834658-6e24ef2386f9'), caption: 'próximos destinos', sketch: 'plane' },
       'vid-3': { src: U('photo-1529156069898-49953e39b3ac'), caption: 'as minhas pessoas', sketch: 'friends' },
 
-      'men-1': { src: U('photo-1470071459604-3b5ec3a7fe05', 1100), caption: 'olhar longe', sketch: 'mountain' },
+      'men-1': { src: U('photo-1495954484750-af469f2f9be5', 1100), caption: 'um caminho até o mar', sketch: 'mountain' },
       'men-2': { src: U('photo-1517842645767-c639042777db'), caption: 'escrever para entender', sketch: 'journal' },
       'men-3': { src: U('photo-1441974231531-c6227db76b6e'), caption: 'meu próprio ritmo', sketch: 'leaf' }
     },
@@ -1622,12 +1623,14 @@ body.modal-open { overflow: hidden; }
 
     // Mural livre (colagem). Você pode adicionar, remover e reordenar.
     wall: [
-      { src: U('photo-1524995997946-a1c2e315a42f', 700), caption: 'livros que mudam a cabeça' },
-      { src: U('photo-1456513080510-7bf3a84b82f8', 700), caption: 'foco' },
-      { src: U('photo-1497366216548-37526070297c', 700), caption: 'um escritório bonito' },
-      { src: U('photo-1506126613408-eca07ce68773', 700), caption: 'respirar' },
-      { src: U('photo-1532012197267-da84d127e765', 700), caption: 'a pilha da vez' },
-      { src: U('photo-1519681393784-d120267933ba', 700), caption: 'grande, mas possível' }
+      { src: U('photo-1515169067868-5387ec356754', 700), caption: 'noites à luz de vela' },
+      { src: U('photo-1490750967868-88aa4486c946', 700), caption: 'amarelo de sol' },
+      { src: U('photo-1473496169904-658ba7c44d8a', 700), caption: 'areia nos pés' },
+      { src: U('photo-1502680390469-be75c86b636f', 700), caption: 'coragem é entrar no mar' },
+      { src: U('photo-1476514525535-07fb3b4ae5f1', 700), caption: 'silêncio bonito' },
+      { src: U('photo-1506869640319-fe1a24fd76dc', 700), caption: 'as minhas pessoas' },
+      { src: U('photo-1530521954074-e64f6810b32d', 700), caption: 'ir' },
+      { src: U('photo-1476275466078-4007374efbbe', 700), caption: 'ler na grama' }
     ],
 
     letter: { text: '', sealed: false, sealedAt: null }
@@ -1662,7 +1665,7 @@ body.modal-open { overflow: hidden; }
     var items = [], tasks = [];
     d.items.forEach(function (it) { seedItem(it, items, tasks, now); });
     return {
-      version: 4,
+      version: 5,
       texts: {},          // só guarda o que foi alterado; o resto vem do padrão
       slots: {},          // { slotId: { src, caption } } apenas quando alterado
       lists: lists,
@@ -1735,8 +1738,19 @@ body.modal-open { overflow: hidden; }
         });
       });
     }
+    if (v < 5) {
+      // fotos padrão antigas do mural viram as novas (estilo filme); as dela ficam
+      var OLD = ['1524995997946-a1c2e315a42f', '1456513080510-7bf3a84b82f8', '1497366216548-37526070297c', '1506126613408-eca07ce68773', '1532012197267-da84d127e765', '1519681393784-d120267933ba'];
+      var fresh = d.wall.slice(), k = 0;
+      (st.wall || []).forEach(function (w) {
+        if (w.src && OLD.some(function (o) { return w.src.indexOf(o) > -1; }) && fresh[k]) {
+          w.src = fresh[k].src; w.caption = fresh[k].caption; k++;
+        }
+      });
+      for (; k < fresh.length; k++) st.wall.push({ id: uid(), src: fresh[k].src, caption: fresh[k].caption, tilt: [-2.2, 1.6, -0.8, 2.4, -1.4, 1][k % 6] });
+    }
     if (!st.study) st.study = defaultStudy();
-    st.version = 4;
+    st.version = 5;
     return st;
   }
 
