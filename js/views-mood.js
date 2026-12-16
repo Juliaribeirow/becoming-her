@@ -16,6 +16,8 @@
     return '<figure class="photo ' + (cls || '') + '" data-slot="' + id + '">' +
       F.img(src, cap, '', def.sketch) +
       (opts.tape ? '<span class="tape ' + opts.tape + '"></span>' : '') +
+      (opts.doodle ? BH.doodle.outline(opts.doodle, id) : '') +
+      (opts.marker ? '<span class="marker-word marker-word--' + (opts.markerColor || 'pink') + '">' + esc(opts.marker) + '</span>' : '') +
       '<figcaption class="photo__cap" data-edit="slots/' + id + '/caption"' + editAttr() + '>' + esc(cap || '') + '</figcaption>' +
       '<span class="photo__tools"><button class="tool" data-act="slotPick" data-id="' + id + '">' + BH.icon('image') + ' trocar foto</button>' +
       (custom ? '<button class="tool" data-act="slotReset" data-id="' + id + '">restaurar</button>' : '') + '</span>' +
@@ -145,8 +147,10 @@
         '<h1 id="cover-title" class="cover__title"><span class="cover__year">2027<em>.1</em></span></h1>' +
         E('cover.sub', 'p', 'cover__sub') + E('cover.note', 'p', 'hand hand--wine cover__note') + '</div>' +
       '<div class="cover__collage">' +
-        slot('cover-1', 'photo--c1', { tape: 'tape--tl' }) + slot('cover-2', 'photo--c2', { tape: 'tape--tr' }) +
-        slot('cover-3', 'photo--c3') + slot('cover-4', 'photo--c4', { tape: 'tape--top' }) + slot('cover-5', 'photo--c5') +
+        slot('cover-1', 'photo--c1', { tape: 'tape--tl', doodle: 'pink', marker: M.text('cover.marker') }) + slot('cover-2', 'photo--c2', { tape: 'tape--tr' }) +
+        slot('cover-3', 'photo--c3', { doodle: 'yellow' }) + slot('cover-4', 'photo--c4', { tape: 'tape--top', doodle: 'blue' }) + slot('cover-5', 'photo--c5') +
+        '<span class="cover__spiral">' + BH.doodle.spiral('pink', 'cv') + '</span><span class="cover__burst">' + BH.doodle.burst('yellow') + '</span>' +
+        '<span class="cover__sticker">' + BH.doodle.sticker(M.text('cover.sticker'), 'st') + '</span>' +
         '<span class="word word--1">' + E('cover.w1') + '</span><span class="word word--2">' + E('cover.w2') + '</span>' +
         '<span class="word word--3">' + E('cover.w3') + '</span><span class="word word--4">' + E('cover.w4') + '</span>' +
         '<span class="word word--5">' + E('cover.w5') + '</span><span class="word word--6">' + E('cover.w6') + '</span>' +
@@ -173,7 +177,7 @@
       '<li><a href="#carta" data-act="scrollTo" data-target="carta"><span class="contents__n">✉</span><span>Carta para mim</span></a></li></ol></nav></section>');
 
     // ---------- CAPÍTULOS ----------
-    BH.DEFAULTS.areas.forEach(function (a) {
+    BH.DEFAULTS.areas.forEach(function (a, ci) {
       var K = 'area.' + a.id + '.';
       var t = function (f) { var v = S().texts[K + f]; return v != null ? v : a[f]; };
       var ed = function (f, tag, cls) { return '<' + tag + ' class="' + cls + '" data-edit="' + K + f + '"' + editAttr() + '>' + esc(t(f)) + '</' + tag + '>'; };
@@ -193,7 +197,8 @@
         '<header class="chapter__head"><span class="chapter__num" aria-hidden="true">' + a.numeral + '</span>' + ed('kicker', 'p', 'eyebrow') +
           '<h2 id="h-ch-' + a.id + '" class="chapter__title">' + '<span data-edit="' + K + 'title"' + editAttr() + '>' + esc(t('title')) + '</span> <em data-edit="' + K + 'titleItalic"' + editAttr() + '>' + esc(t('titleItalic')) + '</em></h2>' +
           ed('intention', 'p', 'chapter__intention') + ed('tags', 'p', 'chapter__tags') + '</header>' +
-        slot(a.slots[0], 'photo--lg', { tape: 'tape--tl' }) + slot(a.slots[1], 'photo--md photo--polaroid', { tape: 'tape--top' }) + slot(a.slots[2], 'photo--sm') +
+        slot(a.slots[0], 'photo--lg', { tape: 'tape--tl', doodle: BH.doodle.color(ci), marker: a.marker, markerColor: BH.doodle.color(ci + 1) }) +
+        '<span class="chapter__doodle">' + (ci % 2 ? BH.doodle.star(BH.doodle.color(ci + 2)) : BH.doodle.spiral(BH.doodle.color(ci + 2), a.id)) + '</span>' + slot(a.slots[1], 'photo--md photo--polaroid', { tape: 'tape--top' }) + slot(a.slots[2], 'photo--sm') +
         '<blockquote class="chapter__quote">' + ed('quote', 'p', '') + '</blockquote>' +
         ed('note', 'p', 'hand chapter__note') + live + '</section>');
     });
@@ -205,6 +210,7 @@
       '<form class="add-inline add-inline--quiet" data-form="wallUrl"><input name="url" id="wall-url" type="url" placeholder="ou cole o link de uma imagem" aria-label="link de imagem"><button class="btn btn--line" type="submit">pregar</button></form></div></header>' +
       '<div class="wall__board wall-drop" data-drop="wall">' + (S().wall.length ? S().wall.map(function (w, i) {
         return '<figure class="pin pin--' + (i % 4) + '" style="--tilt:' + (w.tilt || 0) + 'deg">' + F.img(w.src, w.caption || 'referência', '', 'journal') +
+          (i % 3 === 0 ? BH.doodle.outline(BH.doodle.color(i / 3), w.id) : '') +
           '<figcaption class="pin__cap" data-edit="wall/' + w.id + '/caption"' + editAttr() + ' data-placeholder="legenda">' + esc(w.caption || '') + '</figcaption>' +
           '<span class="pin__tools"><button class="icon-btn icon-btn--sm" data-act="wallMove" data-id="' + w.id + '" data-n="-1" aria-label="mover para antes">' + BH.icon('left') + '</button>' +
           '<button class="icon-btn icon-btn--sm" data-act="wallMove" data-id="' + w.id + '" data-n="1" aria-label="mover para depois">' + BH.icon('right') + '</button>' +
