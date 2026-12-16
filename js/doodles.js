@@ -12,16 +12,16 @@
   var COLORS = ['pink', 'yellow', 'blue'];
 
   // contorno tremido em volta da foto (duas voltas, como caneta)
-  function outline(color, seed) {
-    var r = rng(seed), d = '';
+  function outline(color, seed, sq) {
+    var r = rng(seed), d = '', ex = sq || .35;
     for (var loop = 0; loop < 2; loop++) {
       var pts = [], n = 26, off = loop ? 2.2 : 0;
       for (var i = 0; i < n; i++) {
         var a = i / n * Math.PI * 2;
         // retângulo arredondado "superelipse"
         var c = Math.cos(a), s = Math.sin(a);
-        var x = 50 + 50 * Math.sign(c) * Math.pow(Math.abs(c), .35);
-        var y = 50 + 50 * Math.sign(s) * Math.pow(Math.abs(s), .35);
+        var x = 50 + 50 * Math.sign(c) * Math.pow(Math.abs(c), ex);
+        var y = 50 + 50 * Math.sign(s) * Math.pow(Math.abs(s), ex);
         x += (r() - .5) * 4 + off * c; y += (r() - .5) * 4 + off * s;
         pts.push([x, y]);
       }

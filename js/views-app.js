@@ -166,12 +166,15 @@
     // ----- cabeçalho: o dia de hoje -----
     var moon = moonPhase(new Date());
     var parts = u.fmtLong(t).split(', ');
+    var D = BH.doodle;
     h.push('<section class="today-head">' +
+      '<span class="th-spiral">' + D.spiral('blue', 'hoje') + '</span>' +
       '<div class="today-head__text"><p class="eyebrow">2027.1 · ' + esc(M.text('cover.sub')) + '</p>' +
       '<h1 class="today-head__date">' + esc(parts[0]) + ', <em>' + esc(parts[1] || '') + '</em></h1>' +
       '<p class="today-head__meta"><span class="moon" title="fase da lua hoje">' + moonIcon(moon.f) + esc(moon.name) + '</span>' +
-      '<span class="hand hand--wine">' + esc(M.text('dash.note')) + '</span></p></div>' +
-      '<div class="today-head__ring">' + ring(M.overall(App.filters.cat), 'do caminho') + '<p class="hand">' + (doneWeek ? doneWeek + (doneWeek > 1 ? ' tarefas feitas' : ' tarefa feita') + ' esta semana' : 'um passo de cada vez') + '</p></div>' +
+      '<span class="hand hand--wine">' + esc(M.text('dash.note')) + '</span>' +
+      '<span class="th-marker marker-word marker-word--pink">' + esc(M.text('dash.marker')) + '</span></p></div>' +
+      '<div class="today-head__ring"><span class="th-sticker">' + D.sticker(M.text('dash.sticker'), 'dash') + '</span>' + ring(M.overall(App.filters.cat), 'do caminho') + '<p class="hand">' + (doneWeek ? doneWeek + (doneWeek > 1 ? ' tarefas feitas' : ' tarefa feita') + ' esta semana' : 'um passo de cada vez') + '</p></div>' +
       '</section>');
 
     h.push(F.studyStrip());
@@ -184,12 +187,13 @@
       .sort(function (a, b) { return a.due.localeCompare(b.due); });
     var doneToday = tasks.filter(function (x) { return x.done && x.doneAt && x.doneAt.slice(0, 10) === t; });
     var habitsNow = S().habits.filter(function (x) { return !x.archived; });
-    h.push('<section class="panel today" aria-labelledby="h-today"><span class="tape tape--top"></span>' +
+    h.push('<section class="panel today" aria-labelledby="h-today"><span class="tape tape--top"></span>' + D.outline('yellow', 'today-' + t, .16) +
+      '<span class="today__burst">' + D.burst('pink') + '</span><span class="today__star">' + D.star('blue') + '</span>' +
       '<div class="today__grid">' +
       '<div class="today__col"><h2 id="h-today" class="h3">Agenda de hoje</h2>' +
         (agendaToday.length ? '<ul class="drows">' + agendaToday.map(datedRow).join('') + '</ul>' : '<p class="muted small">Nenhuma aula ou compromisso hoje. Um dia aberto também é um presente.</p>') +
         '<button class="link-quiet" data-act="quickAdd" data-tab="event">+ compromisso</button></div>' +
-      '<div class="today__col"><h2 class="h3">Para fazer hoje</h2>' +
+      '<div class="today__col"><h2 class="h3"><span class="hl">Para fazer hoje</span></h2>' +
         '<form class="add-inline add-inline--quiet" data-form="quickTask"><input name="title" id="today-q" placeholder="O que precisa acontecer hoje?" aria-label="nova tarefa para hoje" autocomplete="off">' +
         '<input type="hidden" name="due" value="' + t + '"><input type="hidden" name="cat" value="' + esc(App.filters.cat) + '"><button class="btn btn--wine" type="submit">+</button></form>' +
         (todo.length ? '<ul class="tasks">' + todo.map(function (x) { return F.task(x); }).join('') + '</ul>' : '<p class="muted small">Nada pendente para hoje.</p>') +

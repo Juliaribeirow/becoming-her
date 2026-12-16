@@ -53,6 +53,8 @@
       'letter.title': 'Carta para mim, no fim do semestre',
       'letter.greeting': 'Querida eu de julho de 2027,',
       'dash.kicker': 'hoje',
+      'dash.marker': 'hoje é seu',
+      'dash.sticker': 'você consegue',
       'dash.note': 'o que eu faço hoje constrói quem eu vou ser',
       'life.kicker': 'planos',
       'life.title': 'Tudo o que faz parte dos meus planos',
