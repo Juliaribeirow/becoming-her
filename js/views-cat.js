@@ -26,7 +26,7 @@
       '<div class="row-wrap"><button class="btn btn--wine" data-act="newItem" data-cat="' + c.id + '">' + BH.icon('plus') + ' novo item</button>' +
       '<button class="btn btn--line" data-act="newEvent" data-cat="' + c.id + '">+ compromisso</button>' +
       '<button class="btn btn--ghost" data-act="manageCats">editar categoria</button></div></div>' +
-      (area ? '<figure class="cat-head__img">' + F.img(BH.slotSrc(area.slots[0]), esc(c.name), 'frame--wide', (BH.DEFAULTS.slots[area.slots[0]] || {}).sketch) + '<span class="tape tape--tr"></span>' +
+      (area && BH.slotSrc(area.slots[0]) ? '<figure class="cat-head__img">' + F.img(BH.slotSrc(area.slots[0]), esc(c.name), 'frame--wide', (BH.DEFAULTS.slots[area.slots[0]] || {}).sketch) + '<span class="tape tape--tr"></span>' +
         '<figcaption class="hand">' + esc(area.quote) + '</figcaption></figure>' : '') +
       '</header>');
 

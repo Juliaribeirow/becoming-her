@@ -6,9 +6,8 @@
 (function (BH) {
   'use strict';
 
-  // Fotos editoriais (Unsplash, licença livre). Se alguma não carregar
-  // (sem internet, bloqueio de rede), a moldura mostra um esboço e um botão
-  // para você colocar a sua própria foto.
+  // Sem fotos padrão: cada moldura mostra um esboço a lápis e um botão
+  // "+ sua foto" até ela colocar as próprias imagens.
   var U = function (id, w) {
     return 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + (w || 900) + '&q=80';
   };
@@ -66,39 +65,39 @@
     // Fotos das molduras fixas: src padrão, legenda e o esboço exibido
     // caso a foto não carregue.
     slots: {
-      'cover-1': { src: U('photo-1511632765486-a01980e01a18', 1100), caption: 'abraço de fim de tarde', sketch: 'friends' },
-      'cover-2': { src: U('photo-1506880018603-83d5b814b5a6'), caption: 'ler com a luz da tarde', sketch: 'book' },
-      'cover-3': { src: U('photo-1507525428034-b723cf961d3e'), caption: 'o mar no fim do dia', sketch: 'mountain' },
-      'cover-4': { src: U('photo-1527631746610-bca00a040d60'), caption: 'ruas que eu ainda vou conhecer', sketch: 'plane' },
-      'cover-5': { src: U('photo-1544716278-ca5e3f4abd8c', 700), caption: 'café, livro e calma', sketch: 'cup' },
+      'cover-1': { src: '', caption: 'abraço de fim de tarde', sketch: 'friends' },
+      'cover-2': { src: '', caption: 'ler com a luz da tarde', sketch: 'book' },
+      'cover-3': { src: '', caption: 'o mar no fim do dia', sketch: 'mountain' },
+      'cover-4': { src: '', caption: 'ruas que eu ainda vou conhecer', sketch: 'plane' },
+      'cover-5': { src: '', caption: 'café, livro e calma', sketch: 'cup' },
 
-      'uni-1': { src: U('photo-1543269865-cbf427effbad', 1100), caption: 'estudar junto também conta', sketch: 'book' },
-      'uni-2': { src: U('photo-1434030216411-0b793f4b4173'), caption: 'anotações à mão', sketch: 'journal' },
-      'uni-3': { src: U('photo-1541339907198-e08756dedf3f'), caption: 'o campus é meu', sketch: 'columns' },
+      'uni-1': { src: '', caption: 'estudar junto também conta', sketch: 'book' },
+      'uni-2': { src: '', caption: 'anotações à mão', sketch: 'journal' },
+      'uni-3': { src: '', caption: 'o campus é meu', sketch: 'columns' },
 
-      'car-1': { src: U('photo-1590283603385-17ffb3a7f29f', 1100), caption: 'ler o mercado', sketch: 'chart' },
-      'car-2': { src: U('photo-1486406146926-c627a92ad1ab'), caption: 'onde quero chegar', sketch: 'building' },
-      'car-3': { src: U('photo-1460925895917-afdab827c52f'), caption: 'relatórios & análise', sketch: 'laptop' },
+      'car-1': { src: '', caption: 'ler o mercado', sketch: 'chart' },
+      'car-2': { src: '', caption: 'onde quero chegar', sketch: 'building' },
+      'car-3': { src: '', caption: 'relatórios & análise', sketch: 'laptop' },
 
-      'fin-1': { src: U('photo-1554224155-6726b3ff858f', 1100), caption: 'finanças em ordem', sketch: 'journal' },
-      'fin-2': { src: U('photo-1526304640581-d334cdbbf45e'), caption: 'juros compostos', sketch: 'sprout' },
-      'fin-3': { src: U('photo-1579621970563-ebec7560ff3e'), caption: 'patrimônio, devagar', sketch: 'coins' },
+      'fin-1': { src: '', caption: 'finanças em ordem', sketch: 'journal' },
+      'fin-2': { src: '', caption: 'juros compostos', sketch: 'sprout' },
+      'fin-3': { src: '', caption: 'patrimônio, devagar', sketch: 'coins' },
 
-      'sau-1': { src: U('photo-1474552226712-ac0f0961a954', 1100), caption: 'corpo em movimento', sketch: 'dumbbell' },
-      'sau-2': { src: U('photo-1490645935967-10de6ba17061'), caption: 'comida de verdade', sketch: 'bowl' },
-      'sau-3': { src: U('photo-1544367567-0f2fcb009e0b'), caption: 'corpo descansado', sketch: 'moon' },
+      'sau-1': { src: '', caption: 'corpo em movimento', sketch: 'dumbbell' },
+      'sau-2': { src: '', caption: 'comida de verdade', sketch: 'bowl' },
+      'sau-3': { src: '', caption: 'corpo descansado', sketch: 'moon' },
 
-      'casa-1': { src: U('photo-1505693416388-ac5ce068fe85', 1100), caption: 'um canto com a minha cara', sketch: 'home' },
-      'casa-2': { src: U('photo-1556909114-f6e7ad7d3136'), caption: 'cozinha que funciona', sketch: 'cup' },
-      'casa-3': { src: U('photo-1493663284031-b7e3aefcae8e'), caption: 'menos coisas, mais espaço', sketch: 'home' },
+      'casa-1': { src: '', caption: 'um canto com a minha cara', sketch: 'home' },
+      'casa-2': { src: '', caption: 'cozinha que funciona', sketch: 'cup' },
+      'casa-3': { src: '', caption: 'menos coisas, mais espaço', sketch: 'home' },
 
-      'vid-1': { src: U('photo-1528605248644-14dd04022da1', 1100), caption: 'mesa cheia, coração cheio', sketch: 'friends' },
-      'vid-2': { src: U('photo-1523906834658-6e24ef2386f9'), caption: 'próximos destinos', sketch: 'plane' },
-      'vid-3': { src: U('photo-1529156069898-49953e39b3ac'), caption: 'as minhas pessoas', sketch: 'friends' },
+      'vid-1': { src: '', caption: 'mesa cheia, coração cheio', sketch: 'friends' },
+      'vid-2': { src: '', caption: 'próximos destinos', sketch: 'plane' },
+      'vid-3': { src: '', caption: 'as minhas pessoas', sketch: 'friends' },
 
-      'men-1': { src: U('photo-1495954484750-af469f2f9be5', 1100), caption: 'um caminho até o mar', sketch: 'mountain' },
-      'men-2': { src: U('photo-1517842645767-c639042777db'), caption: 'escrever para entender', sketch: 'journal' },
-      'men-3': { src: U('photo-1441974231531-c6227db76b6e'), caption: 'meu próprio ritmo', sketch: 'leaf' }
+      'men-1': { src: '', caption: 'um caminho até o mar', sketch: 'mountain' },
+      'men-2': { src: '', caption: 'escrever para entender', sketch: 'journal' },
+      'men-3': { src: '', caption: 'meu próprio ritmo', sketch: 'leaf' }
     },
 
     // Capítulos do mood board. Cada um puxa, ao vivo, os itens da categoria ligada.
@@ -220,16 +219,7 @@
     ],
 
     // Mural livre (colagem). Você pode adicionar, remover e reordenar.
-    wall: [
-      { src: U('photo-1515169067868-5387ec356754', 700), caption: 'noites à luz de vela' },
-      { src: U('photo-1490750967868-88aa4486c946', 700), caption: 'amarelo de sol' },
-      { src: U('photo-1473496169904-658ba7c44d8a', 700), caption: 'areia nos pés' },
-      { src: U('photo-1502680390469-be75c86b636f', 700), caption: 'coragem é entrar no mar' },
-      { src: U('photo-1476514525535-07fb3b4ae5f1', 700), caption: 'silêncio bonito' },
-      { src: U('photo-1506869640319-fe1a24fd76dc', 700), caption: 'as minhas pessoas' },
-      { src: U('photo-1530521954074-e64f6810b32d', 700), caption: 'ir' },
-      { src: U('photo-1476275466078-4007374efbbe', 700), caption: 'ler na grama' }
-    ],
+    wall: [],
 
     letter: { text: '', sealed: false, sealedAt: null }
   };

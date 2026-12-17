@@ -25,7 +25,7 @@
     var items = [], tasks = [];
     d.items.forEach(function (it) { seedItem(it, items, tasks, now); });
     return {
-      version: 5,
+      version: 6,
       texts: {},          // só guarda o que foi alterado; o resto vem do padrão
       slots: {},          // { slotId: { src, caption } } apenas quando alterado
       lists: lists,
@@ -109,8 +109,12 @@
       });
       for (; k < fresh.length; k++) st.wall.push({ id: uid(), src: fresh[k].src, caption: fresh[k].caption, tilt: [-2.2, 1.6, -0.8, 2.4, -1.4, 1][k % 6] });
     }
+    if (v < 6) {
+      // sem fotos padrão: sai do mural o que veio do banco de imagens; as dela ficam
+      st.wall = (st.wall || []).filter(function (w) { return !(w.src && w.src.indexOf('images.unsplash.com/photo-') > -1); });
+    }
     if (!st.study) st.study = defaultStudy();
-    st.version = 5;
+    st.version = 6;
     return st;
   }
 

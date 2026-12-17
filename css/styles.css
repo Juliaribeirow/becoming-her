@@ -976,6 +976,13 @@ body.modal-open { overflow: hidden; }
 .chapter--c .chapter__doodle { right: 3%; top: 330px; }
 .pin .doodle--outline { inset: -4% -5%; }
 
+/* molduras vazias, à espera das fotos dela */
+.frame-add { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 2.6rem); z-index: 5; padding: .35rem .8rem; border-radius: 999px; background: rgba(242, 233, 214, .92); border: 1px dashed var(--ink-3); font: 400 1.15rem/1 var(--f-hand); color: var(--ink-2); white-space: nowrap; box-shadow: var(--shadow); transition: transform .2s var(--ease), color .2s; }
+.frame-add:hover { color: var(--wine); border-color: var(--wine); }
+.photo.is-blank .photo__tools { display: none; }
+.photo.is-blank .frame__ph .sketch { transform: translateY(-.8rem); }
+.photo--sm .frame-add, .photo--c5 .frame-add { transform: translate(-50%, 1.6rem); font-size: 1rem; }
+
 /* ---------------- responsivo ---------------- */
 @media (hover: none) {
   .photo__tools, .pin__tools, .slist__item .icon-btn, .ticket .icon-btn, .task .icon-btn--sm, .note__del { opacity: 1; }

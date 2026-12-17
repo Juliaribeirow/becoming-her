@@ -13,8 +13,9 @@
     var def = BH.DEFAULTS.slots[id] || {}, cur = S().slots[id] || {};
     var src = cur.src || def.src, cap = cur.caption != null ? cur.caption : def.caption;
     var custom = !!cur.src;
-    return '<figure class="photo ' + (cls || '') + '" data-slot="' + id + '">' +
+    return '<figure class="photo ' + (cls || '') + (src ? '' : ' is-blank') + '" data-slot="' + id + '">' +
       F.img(src, cap, '', def.sketch) +
+      (src ? '' : '<button class="frame-add" data-act="slotPick" data-id="' + id + '">+ sua foto</button>') +
       (opts.tape ? '<span class="tape ' + opts.tape + '"></span>' : '') +
       (opts.doodle ? BH.doodle.outline(opts.doodle, id) : '') +
       (opts.marker ? '<span class="marker-word marker-word--' + (opts.markerColor || 'pink') + '">' + esc(opts.marker) + '</span>' : '') +
