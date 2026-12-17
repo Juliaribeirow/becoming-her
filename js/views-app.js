@@ -143,6 +143,70 @@
   }
   BH.moonPhase = moonPhase;
 
+  /* ---------- frase que vai trocando ---------- */
+  var qIndex = null, qTimer = null;
+  function quoteList() { return (S().quotes || []).filter(function (q) { return q.text && q.text.trim(); }); }
+  function quoteInner(q) {
+    return '<p class="qrot__text">' + esc(q.text) + '</p>' + (q.author ? '<p class="qrot__by">' + esc(q.author) + '</p>' : '');
+  }
+  function quoteBlock() {
+    var qs = quoteList();
+    if (!qs.length) return '<section class="qrot qrot--empty"><button class="link-quiet" data-act="manageQuotes">+ adicionar frases que vão trocando aqui</button></section>';
+    if (qIndex == null) qIndex = new Date().getDate() % qs.length;
+    qIndex = qIndex % qs.length;
+    return '<section class="qrot" aria-label="frase do momento" aria-live="polite">' +
+      '<span class="qrot__mark" aria-hidden="true">“</span>' +
+      '<div class="qrot__body" id="qrot-body">' + quoteInner(qs[qIndex]) + '</div>' +
+      '<div class="qrot__ctrl">' + (qs.length > 1 ? '<button class="icon-btn icon-btn--sm" data-act="quoteStep" data-n="-1" aria-label="frase anterior">' + BH.icon('left') + '</button>' +
+        '<span class="qrot__n">' + (qIndex + 1) + '/' + qs.length + '</span>' +
+        '<button class="icon-btn icon-btn--sm" data-act="quoteStep" data-n="1" aria-label="próxima frase">' + BH.icon('right') + '</button>' : '') +
+        '<button class="link-quiet" data-act="manageQuotes">editar frases</button></div></section>';
+  }
+  // troca só o texto da frase, sem redesenhar a página
+  function showQuote(step) {
+    var qs = quoteList(), body = document.getElementById('qrot-body');
+    if (!qs.length || !body) return;
+    qIndex = ((qIndex || 0) + step + qs.length) % qs.length;
+    body.classList.add('is-out');
+    setTimeout(function () {
+      body.innerHTML = quoteInner(qs[qIndex]); body.classList.remove('is-out');
+      var n = document.querySelector('.qrot__n'); if (n) n.textContent = (qIndex + 1) + '/' + qs.length;
+    }, 350);
+  }
+  A.quoteStep = function (el) { showQuote(+el.getAttribute('data-n')); restartQuotes(); };
+  function restartQuotes() {
+    clearInterval(qTimer);
+    qTimer = setInterval(function () {
+      var q = document.querySelector('.qrot');
+      if (!q || document.hidden || q.matches(':hover')) return;
+      showQuote(1);
+    }, 12000);
+  }
+  restartQuotes();
+  A.manageQuotes = function () {
+    App.openModal(function () {
+      return '<header class="sheet__head"><div><p class="eyebrow">frases que vão trocando</p><h2 class="sheet__title">Minhas frases</h2></div><button class="icon-btn" data-act="closeModal" aria-label="fechar">' + BH.icon('x') + '</button></header>' +
+        '<div class="sheet__body"><p class="muted small">Elas se revezam na tela Hoje a cada 12 segundos. Coloque trechos de músicas, livros, coisas que você ouviu ou pensou.</p>' +
+        '<ul class="rows">' + (S().quotes || []).map(function (q) {
+          return '<li class="rows__item rows__item--quote"><textarea rows="2" aria-label="frase" id="qt-' + q.id + '" data-bind="quotes/' + q.id + '/text">' + esc(q.text) + '</textarea>' +
+            '<input aria-label="de quem é" placeholder="de quem é (opcional)" id="qa-' + q.id + '" data-bind="quotes/' + q.id + '/author" value="' + esc(q.author) + '">' +
+            '<button class="icon-btn" data-act="delSub" data-path="quotes" data-id="' + q.id + '" aria-label="apagar frase">' + BH.icon('trash') + '</button></li>';
+        }).join('') + '</ul>' +
+        '<form class="stack" data-form="addQuote"><label class="field"><span class="field__label">Nova frase</span><textarea name="text" id="f-newquote" rows="2" placeholder="Escreva a frase…"></textarea></label>' +
+        '<label class="field"><span class="field__label">De quem é</span><input name="author" id="f-newquote-a" placeholder="ex.: nome da música e artista"></label>' +
+        '<button class="btn btn--wine" type="submit">adicionar frase</button></form></div>' +
+        '<footer class="sheet__foot"><span class="grow"></span><button class="btn btn--wine" data-act="closeModal">pronto</button></footer>';
+    });
+  };
+  A.addQuote = function (f, d) {
+    if (!d.text.trim()) { f.querySelector('textarea').focus(); return; }
+    S().quotes = S().quotes || [];
+    S().quotes.push({ id: BH.store.uid(), text: d.text.trim(), author: (d.author || '').trim() });
+    qIndex = S().quotes.length - 1;
+    App.commit(); App.toast('Frase adicionada');
+    var n = document.getElementById('f-newquote'); if (n) n.focus();
+  };
+
   /* =================== DASHBOARD =================== */
   V.dashboard = function () {
     var t = u.today(), ws = u.weekStart(t), we = u.addDays(ws, 6);
@@ -177,6 +241,7 @@
       '<div class="today-head__ring"><span class="th-sticker">' + D.sticker(M.text('dash.sticker'), 'dash') + '</span>' + ring(M.overall(App.filters.cat), 'do caminho') + '<p class="hand">' + (doneWeek ? doneWeek + (doneWeek > 1 ? ' tarefas feitas' : ' tarefa feita') + ' esta semana' : 'um passo de cada vez') + '</p></div>' +
       '</section>');
 
+    h.push(quoteBlock());
     h.push(F.studyStrip());
 
     // ----- HOJE: agenda + o que fazer + rituais -----

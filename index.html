@@ -458,6 +458,19 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .ritual.is-on { background: var(--olive); border-color: var(--olive); color: var(--paper-hi); }
 .tabbar { display: none; }
 
+/* frase que vai trocando */
+.qrot { position: relative; margin-top: 1.8rem; padding: 1.2rem 1.4rem 1rem 3.4rem; display: grid; gap: .6rem; }
+.qrot__mark { position: absolute; left: .4rem; top: -.6rem; font: 400 5rem/1 var(--f-display); color: var(--marker-pink); opacity: .8; }
+.qrot__body { transition: opacity .35s var(--ease), transform .35s var(--ease); min-height: 2.6rem; }
+.qrot__body.is-out { opacity: 0; transform: translateY(4px); }
+.qrot__text { font: italic 400 clamp(1.4rem, 2.6vw, 2rem)/1.25 var(--f-display); text-wrap: balance; max-width: 44rem; }
+.qrot__by { margin-top: .35rem; font: 400 1.15rem/1 var(--f-hand); color: var(--wine); }
+.qrot__ctrl { display: flex; align-items: center; gap: .4rem; }
+.qrot__n { font: 400 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+.qrot__ctrl .link-quiet { margin-left: .8rem; }
+.qrot--empty { padding-left: 0; }
+.rows__item--quote { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; align-items: start; }
+
 /* ---------------- MY LIFE / categorias ---------------- */
 .page-head { display: grid; gap: .8rem; justify-items: start; margin-bottom: 1rem; }
 .page-head--row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
@@ -785,8 +798,7 @@ body.modal-open { overflow: hidden; }
 .photo--c3 { position: absolute; right: 8%; top: 44%; width: 36%; height: 34%; transform: rotate(-1.5deg); animation-delay: .16s !important; }
 .photo--c4 { position: absolute; left: 0; bottom: 0; width: 34%; height: 34%; transform: rotate(2deg); animation-delay: .24s !important; }
 .photo--c5 { position: absolute; left: 38%; bottom: 3%; width: 24%; height: 26%; transform: rotate(-4deg); animation-delay: .32s !important; }
-.photo__tools { position: absolute; top: .9rem; left: .9rem; display: flex; gap: .3rem; opacity: 0; transition: opacity .25s; z-index: 4; flex-wrap: wrap; }
-.photo:hover .photo__tools, .photo:focus-within .photo__tools, .is-editing .photo__tools { opacity: 1; }
+.photo__tools { position: absolute; right: .9rem; bottom: 2.6rem; display: flex; gap: .3rem; z-index: 6; flex-wrap: wrap; justify-content: flex-end; }
 .tool { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px; background: rgba(242, 233, 214, .94); font-size: var(--t-xs); box-shadow: var(--shadow); }
 .tool .ico { width: 14px; height: 14px; }
 .tool:hover { background: var(--paper-hi); color: var(--wine); }
@@ -887,7 +899,7 @@ body.modal-open { overflow: hidden; }
 .pin:hover { transform: rotate(0) translateY(-4px); box-shadow: var(--shadow-lift); z-index: 2; }
 .pin::before { content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #A8453F, var(--wine)); box-shadow: 0 2px 3px rgba(0, 0, 0, .25); transform: translateX(-50%); z-index: 3; }
 .pin__cap { position: absolute; left: .6rem; right: .6rem; bottom: .4rem; font: 400 1.2rem/1 var(--f-hand); color: var(--ink-2); min-height: 1rem; }
-.pin__tools { position: absolute; top: .9rem; right: .9rem; display: flex; gap: .2rem; opacity: 0; transition: opacity .2s; }
+.pin__tools { position: absolute; top: .9rem; right: .9rem; display: flex; gap: .2rem; opacity: .9; transition: opacity .2s; z-index: 6; }
 .pin__tools .icon-btn { background: rgba(242, 233, 214, .94); }
 .pin:hover .pin__tools, .pin:focus-within .pin__tools, .is-editing .pin__tools { opacity: 1; }
 .wall__empty { font-size: 1.8rem; text-align: center; padding: 3rem 0; }
@@ -996,7 +1008,6 @@ body.modal-open { overflow: hidden; }
 /* ---------------- responsivo ---------------- */
 @media (hover: none) {
   .photo__tools, .pin__tools, .slist__item .icon-btn, .ticket .icon-btn, .task .icon-btn--sm, .note__del { opacity: 1; }
-  .photo__tools { top: auto; bottom: 2.4rem; }
 }
 @media (max-width: 1180px) {
   .cover__collage { height: 520px; }
@@ -1062,6 +1073,10 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 640px) {
   .display { font-size: clamp(2.3rem, 11vw, 3rem); }
   .today { padding: 1.4rem 1rem 1rem; }
+  .rows__item--quote { grid-template-columns: minmax(0, 1fr) auto; }
+  .rows__item--quote input { grid-column: 1; }
+  .qrot { padding-left: 2.6rem; }
+  .qrot__mark { font-size: 4rem; }
   .today-head .th-marker { font-size: 1.6rem; }
   .th-spiral { display: none; }
   .today__burst { left: -8px; top: -22px; width: 34px; height: 34px; }
@@ -1122,6 +1137,7 @@ body.modal-open { overflow: hidden; }
   .filters { gap: .2rem .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .qrot__body { transition: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .marquee__track { animation: none; }
 }
@@ -1617,6 +1633,14 @@ body.modal-open { overflow: hidden; }
       { categoryId: 'c-fin', kind: 'saving', title: 'Reserva financeira', priority: 'high', description: 'Defina o valor da meta para acompanhar o progresso.', steps: [] }
     ],
 
+    // Frases que se revezam na tela Hoje (ela adiciona as dela pelo painel)
+    quotes: [
+      { text: 'errare humanum est', author: 'ditado latino' },
+      { text: 'não é perfeição. é travessia.', author: '' },
+      { text: 'ainda estou me tornando, e isso também é bonito', author: '' },
+      { text: 'o instante também conta', author: '' }
+    ],
+
     habits: [
       'Treinar', 'Dormir no horário', 'Estudar', 'Anotar gastos'
     ],
@@ -1662,7 +1686,7 @@ body.modal-open { overflow: hidden; }
     var items = [], tasks = [];
     d.items.forEach(function (it) { seedItem(it, items, tasks, now); });
     return {
-      version: 6,
+      version: 7,
       texts: {},          // só guarda o que foi alterado; o resto vem do padrão
       slots: {},          // { slotId: { src, caption } } apenas quando alterado
       lists: lists,
@@ -1679,6 +1703,7 @@ body.modal-open { overflow: hidden; }
       health: { split: [], workouts: [], lifts: [] },
       study: defaultStudy(),
       finance: { entries: [] },
+      quotes: d.quotes.map(function (q) { return { id: uid(), text: q.text, author: q.author }; }),
       personal: d.personalLists.map(function (l) {
         return { id: uid(), name: l.name, entries: l.entries.map(function (t) { return { id: uid(), text: t, done: false, date: '' }; }) };
       }),
@@ -1750,8 +1775,9 @@ body.modal-open { overflow: hidden; }
       // sem fotos padrão: sai do mural o que veio do banco de imagens; as dela ficam
       st.wall = (st.wall || []).filter(function (w) { return !(w.src && w.src.indexOf('images.unsplash.com/photo-') > -1); });
     }
+    if (!st.quotes) st.quotes = d.quotes.map(function (q) { return { id: uid(), text: q.text, author: q.author }; });
     if (!st.study) st.study = defaultStudy();
-    st.version = 6;
+    st.version = 7;
     return st;
   }
 
@@ -3012,6 +3038,70 @@ body.modal-open { overflow: hidden; }
   }
   BH.moonPhase = moonPhase;
 
+  /* ---------- frase que vai trocando ---------- */
+  var qIndex = null, qTimer = null;
+  function quoteList() { return (S().quotes || []).filter(function (q) { return q.text && q.text.trim(); }); }
+  function quoteInner(q) {
+    return '<p class="qrot__text">' + esc(q.text) + '</p>' + (q.author ? '<p class="qrot__by">' + esc(q.author) + '</p>' : '');
+  }
+  function quoteBlock() {
+    var qs = quoteList();
+    if (!qs.length) return '<section class="qrot qrot--empty"><button class="link-quiet" data-act="manageQuotes">+ adicionar frases que vão trocando aqui</button></section>';
+    if (qIndex == null) qIndex = new Date().getDate() % qs.length;
+    qIndex = qIndex % qs.length;
+    return '<section class="qrot" aria-label="frase do momento" aria-live="polite">' +
+      '<span class="qrot__mark" aria-hidden="true">“</span>' +
+      '<div class="qrot__body" id="qrot-body">' + quoteInner(qs[qIndex]) + '</div>' +
+      '<div class="qrot__ctrl">' + (qs.length > 1 ? '<button class="icon-btn icon-btn--sm" data-act="quoteStep" data-n="-1" aria-label="frase anterior">' + BH.icon('left') + '</button>' +
+        '<span class="qrot__n">' + (qIndex + 1) + '/' + qs.length + '</span>' +
+        '<button class="icon-btn icon-btn--sm" data-act="quoteStep" data-n="1" aria-label="próxima frase">' + BH.icon('right') + '</button>' : '') +
+        '<button class="link-quiet" data-act="manageQuotes">editar frases</button></div></section>';
+  }
+  // troca só o texto da frase, sem redesenhar a página
+  function showQuote(step) {
+    var qs = quoteList(), body = document.getElementById('qrot-body');
+    if (!qs.length || !body) return;
+    qIndex = ((qIndex || 0) + step + qs.length) % qs.length;
+    body.classList.add('is-out');
+    setTimeout(function () {
+      body.innerHTML = quoteInner(qs[qIndex]); body.classList.remove('is-out');
+      var n = document.querySelector('.qrot__n'); if (n) n.textContent = (qIndex + 1) + '/' + qs.length;
+    }, 350);
+  }
+  A.quoteStep = function (el) { showQuote(+el.getAttribute('data-n')); restartQuotes(); };
+  function restartQuotes() {
+    clearInterval(qTimer);
+    qTimer = setInterval(function () {
+      var q = document.querySelector('.qrot');
+      if (!q || document.hidden || q.matches(':hover')) return;
+      showQuote(1);
+    }, 12000);
+  }
+  restartQuotes();
+  A.manageQuotes = function () {
+    App.openModal(function () {
+      return '<header class="sheet__head"><div><p class="eyebrow">frases que vão trocando</p><h2 class="sheet__title">Minhas frases</h2></div><button class="icon-btn" data-act="closeModal" aria-label="fechar">' + BH.icon('x') + '</button></header>' +
+        '<div class="sheet__body"><p class="muted small">Elas se revezam na tela Hoje a cada 12 segundos. Coloque trechos de músicas, livros, coisas que você ouviu ou pensou.</p>' +
+        '<ul class="rows">' + (S().quotes || []).map(function (q) {
+          return '<li class="rows__item rows__item--quote"><textarea rows="2" aria-label="frase" id="qt-' + q.id + '" data-bind="quotes/' + q.id + '/text">' + esc(q.text) + '</textarea>' +
+            '<input aria-label="de quem é" placeholder="de quem é (opcional)" id="qa-' + q.id + '" data-bind="quotes/' + q.id + '/author" value="' + esc(q.author) + '">' +
+            '<button class="icon-btn" data-act="delSub" data-path="quotes" data-id="' + q.id + '" aria-label="apagar frase">' + BH.icon('trash') + '</button></li>';
+        }).join('') + '</ul>' +
+        '<form class="stack" data-form="addQuote"><label class="field"><span class="field__label">Nova frase</span><textarea name="text" id="f-newquote" rows="2" placeholder="Escreva a frase…"></textarea></label>' +
+        '<label class="field"><span class="field__label">De quem é</span><input name="author" id="f-newquote-a" placeholder="ex.: nome da música e artista"></label>' +
+        '<button class="btn btn--wine" type="submit">adicionar frase</button></form></div>' +
+        '<footer class="sheet__foot"><span class="grow"></span><button class="btn btn--wine" data-act="closeModal">pronto</button></footer>';
+    });
+  };
+  A.addQuote = function (f, d) {
+    if (!d.text.trim()) { f.querySelector('textarea').focus(); return; }
+    S().quotes = S().quotes || [];
+    S().quotes.push({ id: BH.store.uid(), text: d.text.trim(), author: (d.author || '').trim() });
+    qIndex = S().quotes.length - 1;
+    App.commit(); App.toast('Frase adicionada');
+    var n = document.getElementById('f-newquote'); if (n) n.focus();
+  };
+
   /* =================== DASHBOARD =================== */
   V.dashboard = function () {
     var t = u.today(), ws = u.weekStart(t), we = u.addDays(ws, 6);
@@ -3046,6 +3136,7 @@ body.modal-open { overflow: hidden; }
       '<div class="today-head__ring"><span class="th-sticker">' + D.sticker(M.text('dash.sticker'), 'dash') + '</span>' + ring(M.overall(App.filters.cat), 'do caminho') + '<p class="hand">' + (doneWeek ? doneWeek + (doneWeek > 1 ? ' tarefas feitas' : ' tarefa feita') + ' esta semana' : 'um passo de cada vez') + '</p></div>' +
       '</section>');
 
+    h.push(quoteBlock());
     h.push(F.studyStrip());
 
     // ----- HOJE: agenda + o que fazer + rituais -----
@@ -3730,8 +3821,8 @@ body.modal-open { overflow: hidden; }
       (opts.doodle ? BH.doodle.outline(opts.doodle, id) : '') +
       (opts.marker ? '<span class="marker-word marker-word--' + (opts.markerColor || 'pink') + '">' + esc(opts.marker) + '</span>' : '') +
       '<figcaption class="photo__cap" data-edit="slots/' + id + '/caption"' + editAttr() + '>' + esc(cap || '') + '</figcaption>' +
-      '<span class="photo__tools"><button class="tool" data-act="slotPick" data-id="' + id + '">' + BH.icon('image') + ' trocar foto</button>' +
-      (custom ? '<button class="tool" data-act="slotReset" data-id="' + id + '">restaurar</button>' : '') + '</span>' +
+      '<span class="photo__tools"><button class="tool" data-act="slotPick" data-id="' + id + '">' + BH.icon('image') + ' trocar</button>' +
+      (custom ? '<button class="tool" data-act="slotReset" data-id="' + id + '" aria-label="tirar a foto">' + BH.icon('x') + '</button>' : '') + '</span>' +
       '</figure>';
   }
   A.slotPick = function (el) {
@@ -3745,7 +3836,7 @@ body.modal-open { overflow: hidden; }
   A.slotReset = function (el) {
     var id = el.getAttribute('data-id'), cur = S().slots[id];
     if (cur && cur.src) { BH.store.deleteImage(cur.src); delete cur.src; }
-    App.commit(); App.toast('Foto original de volta');
+    App.commit(); App.toast('Foto retirada');
   };
   A.toggleEditing = function () {
     App.editing = !App.editing;

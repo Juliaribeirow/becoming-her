@@ -25,7 +25,7 @@
     var items = [], tasks = [];
     d.items.forEach(function (it) { seedItem(it, items, tasks, now); });
     return {
-      version: 6,
+      version: 7,
       texts: {},          // só guarda o que foi alterado; o resto vem do padrão
       slots: {},          // { slotId: { src, caption } } apenas quando alterado
       lists: lists,
@@ -42,6 +42,7 @@
       health: { split: [], workouts: [], lifts: [] },
       study: defaultStudy(),
       finance: { entries: [] },
+      quotes: d.quotes.map(function (q) { return { id: uid(), text: q.text, author: q.author }; }),
       personal: d.personalLists.map(function (l) {
         return { id: uid(), name: l.name, entries: l.entries.map(function (t) { return { id: uid(), text: t, done: false, date: '' }; }) };
       }),
@@ -113,8 +114,9 @@
       // sem fotos padrão: sai do mural o que veio do banco de imagens; as dela ficam
       st.wall = (st.wall || []).filter(function (w) { return !(w.src && w.src.indexOf('images.unsplash.com/photo-') > -1); });
     }
+    if (!st.quotes) st.quotes = d.quotes.map(function (q) { return { id: uid(), text: q.text, author: q.author }; });
     if (!st.study) st.study = defaultStudy();
-    st.version = 6;
+    st.version = 7;
     return st;
   }
 

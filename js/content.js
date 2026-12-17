@@ -208,6 +208,14 @@
       { categoryId: 'c-fin', kind: 'saving', title: 'Reserva financeira', priority: 'high', description: 'Defina o valor da meta para acompanhar o progresso.', steps: [] }
     ],
 
+    // Frases que se revezam na tela Hoje (ela adiciona as dela pelo painel)
+    quotes: [
+      { text: 'errare humanum est', author: 'ditado latino' },
+      { text: 'não é perfeição. é travessia.', author: '' },
+      { text: 'ainda estou me tornando, e isso também é bonito', author: '' },
+      { text: 'o instante também conta', author: '' }
+    ],
+
     habits: [
       'Treinar', 'Dormir no horário', 'Estudar', 'Anotar gastos'
     ],

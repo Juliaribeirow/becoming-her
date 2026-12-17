@@ -20,8 +20,8 @@
       (opts.doodle ? BH.doodle.outline(opts.doodle, id) : '') +
       (opts.marker ? '<span class="marker-word marker-word--' + (opts.markerColor || 'pink') + '">' + esc(opts.marker) + '</span>' : '') +
       '<figcaption class="photo__cap" data-edit="slots/' + id + '/caption"' + editAttr() + '>' + esc(cap || '') + '</figcaption>' +
-      '<span class="photo__tools"><button class="tool" data-act="slotPick" data-id="' + id + '">' + BH.icon('image') + ' trocar foto</button>' +
-      (custom ? '<button class="tool" data-act="slotReset" data-id="' + id + '">restaurar</button>' : '') + '</span>' +
+      '<span class="photo__tools"><button class="tool" data-act="slotPick" data-id="' + id + '">' + BH.icon('image') + ' trocar</button>' +
+      (custom ? '<button class="tool" data-act="slotReset" data-id="' + id + '" aria-label="tirar a foto">' + BH.icon('x') + '</button>' : '') + '</span>' +
       '</figure>';
   }
   A.slotPick = function (el) {
@@ -35,7 +35,7 @@
   A.slotReset = function (el) {
     var id = el.getAttribute('data-id'), cur = S().slots[id];
     if (cur && cur.src) { BH.store.deleteImage(cur.src); delete cur.src; }
-    App.commit(); App.toast('Foto original de volta');
+    App.commit(); App.toast('Foto retirada');
   };
   A.toggleEditing = function () {
     App.editing = !App.editing;
